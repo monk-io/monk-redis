@@ -31,7 +31,6 @@ redis:
       port: 6379
       protocol: tcp
       host-port: 6379
-      publish: true
 
 redis-target:
   defines: runnable
@@ -85,7 +84,6 @@ redis-target:
       port: 6380
       protocol: tcp
       host-port: 6380
-      publish: true
 
 riot-replicator:
   metadata:
