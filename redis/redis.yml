@@ -28,14 +28,15 @@ base:
       env: REDIS_IO_THREADS_DO_READS
       type: string
       value: 'yes'
-    redis_instance_name:
-      type: string
-      value: leader
   containers:
     redis:
-      paths:
-        - <- `${monk-volume-path}/redis/${redis_instance_name}:/bitnami/redis/data`
       image: bitnamilegacy/redis
+      mounted-volumes:
+        redis-data:
+          path: /bitnami/redis/data
+  volumes:
+    redis-data:
+      kind: local
 
 
 redis:
